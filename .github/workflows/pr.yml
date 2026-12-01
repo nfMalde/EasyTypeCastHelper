@@ -1,21 +1,34 @@
-name: Pull Request Check
+name: CI
+
 on:
+  push:
+    branches:
+      - main
   pull_request:
-        branches:
-            - main    
+    branches:
+      - main
+
 jobs:
-    test:
-        runs-on: windows-latest
-        steps:
-          - name: Checkout Sources
-            uses: actions/checkout@v2
-            with:
-              fetch-depth: 0
-          - name: Setup .NET 8
-            uses: actions/setup-dotnet@v1
-            with:
-              dotnet-version: 8.0.x
-          - name: "Build and Test"
-            run: |
-              dotnet build
-              dotnet test
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The library targets net8.0, net10.0 and net11.0 and the tests run on each of them, so every runtime
+      # is installed (the .NET 11 SDK builds all three targets).
+      - name: Setup .NET 8 / 10 / 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+            11.0.x
+
+      - name: Build
+        run: dotnet build EasyTypeCastHelper.slnx -c Release
+
+      - name: Test
+        run: dotnet test EasyTypeCastHelper.slnx -c Release --no-build
