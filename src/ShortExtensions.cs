@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace EasyTypeCastHelper
 {
     /// <summary>
-    /// Provides extension methods for converting <see cref="short"/> and <see cref="short?"/> values to various types.
+    /// Provides extension methods for converting <see cref="short"/> and nullable <see cref="short"/> values to various types.
     /// </summary>
     public static class ShortExtensions
     {
